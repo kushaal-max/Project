@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Basti District – Uttar Pradesh District Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    header p {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .search-row {
+      margin-bottom: 12px;
+    }
+
+    .search-label {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    #searchInput {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      outline: none;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    #searchInput:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .search-hint {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .section {
+      margin-top: 16px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: #f3f4ff;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    .chevron {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-left: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .section-body {
+      padding: 10px 14px 12px;
+      border-top: 1px solid #e5e7eb;
+      background: #ffffff;
+      display: none;
+    }
+
+    .section.open .section-body {
+      display: block;
+    }
+
+    .section.open .chevron {
+      transform: rotate(90deg);
+    }
+
+    .section-body h3 {
+      margin: 4px 0 6px;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .section-body p {
+      margin: 2px 0 8px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .section-body ul {
+      padding-left: 18px;
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 8px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .key-data {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px 10px;
+      font-size: 0.88rem;
+      margin: 6px 0 8px;
+    }
+
+    .key-data div span:first-child {
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      .card {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Basti District – Uttar Pradesh District Profile</h1>
+      <p>
+        This page presents a structured profile of Basti district (UP), based on
+        the Districts Project format (Introduction, Economy, ODOP, Export Hub, etc.).
+      </p>
+    </header>
+
+    <div class="card">
+      <!-- SEARCH -->
+      <div class="search-row">
+        <label for="searchInput" class="search-label">
+          Search inside this project
+        </label>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Type something like ODOP, agriculture, airport, literacy, tourism..."
+        />
+        <div class="search-hint">
+          Ye sirf is page ke text ko filter karega. Jo section match nahi karega wo hide ho jayega.
+        </div>
+      </div>
+
+      <!-- SECTION 1: BASIC INFO -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">1. Basic District Information</span>
+          </div>
+          <div>
+            <span class="section-tag">Core data</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="key-data">
+            <div><span>State:</span> Uttar Pradesh</div>
+            <div><span>District:</span> Basti</div>
+            <div><span>Division:</span> Basti Division</div>
+            <div><span>Headquarters:</span> Basti City</div>
+            <div><span>Area:</span> ~2,688 sq. km</div>
+            <div><span>Population (2011):</span> ~2.46 million</div>
+            <div><span>Density:</span> ~917 persons / sq. km</div>
+            <div><span>Literacy Rate:</span> ~67.2%</div>
+            <div><span>Sex Ratio:</span> 916 females per 1000 males</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTRO + HISTORY -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">2. Introduction &amp; History</span>
+          </div>
+          <div>
+            <span class="section-tag">Context</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Introduction</h3>
+          <p>
+            Basti is a district in eastern Uttar Pradesh, forming part of the Basti
+            Division. It lies in the fertile Gangetic plains and acts as an
+            agricultural, administrative, and educational hub of the Purvanchal
+            region. The economy is dominated by farming and small-scale trade, with
+            most people living in villages.
+          </p>
+
+          <h3>Historical Background</h3>
+          <p>
+            The name “Basti” is believed to come from “Vashishti”, linked to Rishi
+            Vashistha. In ancient times the region was part of the Kosala
+            Mahajanapada. Over the centuries it came under the Maurya and Gupta
+            empires, regional kingdoms, the Mughal Empire, and later British
+            colonial rule. The area participated in peasant and nationalist
+            movements. After independence, Basti developed as an important
+            administrative and political centre in eastern Uttar Pradesh.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: GEOGRAPHY & CLIMATE -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">3. Geography &amp; Climate</span>
+          </div>
+          <div>
+            <span class="section-tag">Physical</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Location & Region</h3>
+          <p>
+            Basti lies in eastern Uttar Pradesh, in the Purvanchal region of the
+            Gangetic plains.
+          </p>
+
+          <h3>Physical Features</h3>
+          <p>
+            The district is mostly flat alluvial plain with fertile soil. It is
+            drained by small rivers, seasonal streams, and irrigation canals rather
+            than a single major river. Waterlogging can occur in low-lying areas
+            during the monsoon.
+          </p>
+
+          <h3>Climate</h3>
+          <ul>
+            <li>Climate Type: Humid subtropical</li>
+            <li>Summer: around 30–45 °C</li>
+            <li>Winter: around 8–20 °C</li>
+            <li>Average annual rainfall: about 1,000–1,100 mm</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ADMIN STRUCTURE -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">4. Administrative Structure</span>
+          </div>
+          <div>
+            <span class="section-tag">Governance</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Administrative Setup</h3>
+          <p>
+            Basti district forms part of the Basti Division. The District Magistrate
+            (DM) heads the administration and the Superintendent of Police (SP)
+            looks after law and order.
+          </p>
+          <ul>
+            <li>Tehsils: Basti Sadar, Harraiya, Bhanpur, Rudhauli (total 4)</li>
+            <li>Development blocks: about 14 rural development blocks</li>
+            <li>Urban local bodies: one Nagar Palika Parishad (Basti) and several Nagar Panchayats</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 5: DEMOGRAPHICS -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">5. Demographics</span>
+          </div>
+          <div>
+            <span class="section-tag">People</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Population & Society</h3>
+          <p>
+            Basti is predominantly rural; most people live in villages, with a
+            smaller urban population in Basti town and other small centres.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Hindi (official)</span>
+            <span class="pill">Awadhi</span>
+            <span class="pill">Bhojpuri</span>
+          </div>
+          <p>
+            The district is socially diverse, with a predominantly Hindu population
+            and a significant Muslim minority. The population is relatively young
+            and a lot of youth migrate to cities like Delhi, Mumbai, Surat, and
+            Lucknow for work and education. Literacy has improved but gaps remain,
+            especially for women and marginalised communities.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 6: ECONOMY -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">6. Economy – Agriculture, Industry, Services</span>
+          </div>
+          <div>
+            <span class="section-tag">Economic</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Dominant Sector</h3>
+          <p>
+            The economy of Basti is dominated by <strong>agriculture</strong>.
+          </p>
+
+          <h3>Agriculture</h3>
+          <p>
+            Main crops include rice (paddy), wheat, sugarcane, maize and pulses. The
+            fertile alluvial soil and monsoon rainfall support two to three crops a
+            year in irrigated areas.
+          </p>
+
+          <h3>Industry & Small-scale Production</h3>
+          <p>
+            There are sugar mills, rice mills, and small food-processing units based
+            on agricultural raw materials. Handloom, handicrafts, and cottage
+            industries are present but mostly small-scale. There is very limited
+            large or heavy industry in the district.
+          </p>
+
+          <h3>Services & Employment</h3>
+          <p>
+            Education, retail trade, transport services, local shops and markets,
+            government jobs, and healthcare form the main service activities.
+          </p>
+          <p>
+            Most people work in or around agriculture and the informal sector.
+            Government and teaching jobs employ a smaller share. Many households
+            depend on remittances from family members working in bigger cities.
+          </p>
+
+          <h3>Key Economic Challenges</h3>
+          <ul>
+            <li>Low level of industrialisation and value addition</li>
+            <li>Limited formal jobs and high underemployment</li>
+            <li>Fragmented land holdings and low farm incomes</li>
+            <li>Dependence on migration for better paying work</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 7: INFRASTRUCTURE -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">7. Infrastructure</span>
+          </div>
+          <div>
+            <span class="section-tag">Connectivity</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Transport</h3>
+          <p>
+            Basti lies on the important east–west highway corridor. National Highway
+            28 (now NH 27) connects it to Lucknow and Gorakhpur. State highways and
+            district roads link it to neighbouring districts and rural areas.
+          </p>
+          <p>
+            Basti Junction is a key railway station on the Lucknow–Gorakhpur main
+            line, with regular trains to major cities. Smaller stations also serve
+            the district.
+          </p>
+          <p>
+            The nearest airport is <strong>Gorakhpur Airport</strong>, roughly
+            50–60 km away.
+          </p>
+
+          <h3>Power & Digital</h3>
+          <p>
+            Electricity access has expanded, but supply is more reliable in Basti
+            town than in remote villages, where outages and voltage issues are more
+            common.
+          </p>
+          <p>
+            Mobile networks (mainly 4G) cover most of the district, with better
+            speeds in urban and semi-urban areas. Broadband/fibre is available
+            mainly in town areas; many villages rely on mobile data.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 8: EDUCATION -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">8. Education</span>
+          </div>
+          <div>
+            <span class="section-tag">Human capital</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Institutions</h3>
+          <p>
+            Basti has several government and private degree colleges, B.Ed colleges,
+            polytechnic institutes, and Industrial Training Institutes (ITIs). A
+            large number of primary and secondary schools serve rural and urban
+            populations.
+          </p>
+
+          <h3>Technical & Professional Education</h3>
+          <p>
+            Polytechnics and ITIs offer training in trades and technical skills.
+            For engineering, medical, and management courses, many students move to
+            bigger cities such as Gorakhpur, Lucknow, or Kanpur.
+          </p>
+
+          <h3>Education Challenges</h3>
+          <ul>
+            <li>Uneven quality of schooling, especially in rural areas</li>
+            <li>Strong dependence on private coaching</li>
+            <li>Limited high-quality higher education options within the district</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 9: HEALTHCARE -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">9. Healthcare</span>
+          </div>
+          <div>
+            <span class="section-tag">Health</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Facilities</h3>
+          <p>
+            The main government facility is the <strong>District Hospital,
+            Basti</strong>. Community Health Centres (CHCs) and Primary Health
+            Centres (PHCs) exist across blocks, but infrastructure and staffing are
+            often stretched, especially in remote areas.
+          </p>
+          <p>
+            Basti town has several private clinics, nursing homes, and small
+            hospitals. Some block headquarters and larger villages also have private
+            practitioners.
+          </p>
+
+          <h3>Referral Patterns</h3>
+          <p>
+            For serious or specialised treatment, many patients travel to
+            <strong>Gorakhpur</strong>, <strong>Lucknow</strong>, or other big
+            cities for advanced care.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 10: CULTURE -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">10. Culture &amp; Society</span>
+          </div>
+          <div>
+            <span class="section-tag">Social</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Language & Festivals</h3>
+          <p>
+            Hindi is the main language, with Awadhi and Bhojpuri dialects widely
+            spoken. Major festivals include Diwali, Holi, Eid, Chhath Puja,
+            Dussehra, and various local melas and religious fairs.
+          </p>
+
+          <h3>Folk Culture</h3>
+          <p>
+            Folk songs and devotional music are part of everyday village life.
+            Traditional rural theatre such as Nautanki and local dramas are staged
+            during festivals and fairs.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 11: TOURISM -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">11. Tourism &amp; Heritage</span>
+          </div>
+          <div>
+            <span class="section-tag">Attractions</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Key Sites</h3>
+          <p>
+            Important places include Bhadariya Kund, Shringi Rishi Ashram, several
+            temples and religious spots, and traditional markets like Chhavni. The
+            district is also not far from the wider Buddhist and historical circuit
+            of eastern UP (such as Kapilvastu and Shravasti in neighbouring
+            districts).
+          </p>
+
+          <h3>Tourism Potential & Gaps</h3>
+          <p>
+            Basti has <strong>high tourism potential</strong> but currently lacks
+            developed infrastructure. There are limited good hotels, little formal
+            tourist information or signage, few organised tours, and basic amenities
+            around many sites need improvement.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 12: ODOP -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">12. ODOP (One District One Product)</span>
+          </div>
+          <div>
+            <span class="section-tag">ODOP</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>ODOP Product</h3>
+          <p>
+            Under Uttar Pradesh's ODOP programme, Basti is associated with
+            <strong>brass handicrafts / brass metalware (pital products)</strong>.
+          </p>
+
+          <h3>Cluster Description</h3>
+          <p>
+            Artisans in and around the district produce brass utensils, decorative
+            items, and utility products, usually in small workshops and household
+            units. Skills are often passed down within families and communities,
+            forming a traditional craft cluster.
+          </p>
+
+          <h3>Support & Schemes</h3>
+          <p>
+            The cluster can access MSME and ODOP support for credit, design and
+            technology upgradation, training, and marketing through exhibitions and
+            government programmes.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 13: DISTRICT AS EXPORT HUB -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">13. District as Export Hub</span>
+          </div>
+          <div>
+            <span class="section-tag">Exports</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Exportable Products</h3>
+          <p>
+            Products with export potential from Basti include:
+          </p>
+          <ul>
+            <li>Rice and other agro products</li>
+            <li>Brass handicrafts and metalware</li>
+            <li>Processed food items</li>
+            <li>Possible herbal/organic products in future value chains</li>
+          </ul>
+
+          <h3>Infrastructure & Constraints</h3>
+          <p>
+            Basti benefits from its location on a major national highway and railway
+            line for moving goods, but lacks specialised export infrastructure such
+            as large modern warehouses, logistics parks, and cold-chain networks
+            within the district.
+          </p>
+          <p>
+            Constraints include small and fragmented production, weak branding and
+            marketing, limited awareness of export procedures, and shortage of
+            quality certification and packaging facilities.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 14: COMPARATIVE ADVANTAGE & OPPORTUNITIES -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">14. Comparative Advantage &amp; Opportunities</span>
+          </div>
+          <div>
+            <span class="section-tag">Strategy</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Strengths</h3>
+          <ul>
+            <li>Fertile alluvial land and strong agricultural base</li>
+            <li>Strategic location on NH 27 and a major railway line</li>
+            <li>Young, relatively low-cost labour force</li>
+            <li>Traditional brass handicraft skills under ODOP</li>
+            <li>Improving connectivity and digital penetration</li>
+          </ul>
+
+          <h3>Weaknesses</h3>
+          <ul>
+            <li>Limited industrial base and value addition within the district</li>
+            <li>High dependence on agriculture and migration</li>
+            <li>Gaps in education and healthcare quality</li>
+            <li>Insufficient specialised infrastructure for exports</li>
+          </ul>
+
+          <h3>Future Opportunities</h3>
+          <ul>
+            <li>Develop agro-processing units for rice, pulses, and sugarcane</li>
+            <li>Upgrade brass handicrafts with better design, quality, and branding</li>
+            <li>Strengthen skill development focused on industry, services, and digital skills</li>
+            <li>Improve logistics, warehousing, and cold-chain infrastructure</li>
+            <li>Promote digital education and remote work opportunities</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 15: DATA SOURCES -->
+      <section class="section open">
+        <div class="section-header">
+          <div>
+            <span class="section-title">15. Data Sources &amp; Credibility</span>
+          </div>
+          <div>
+            <span class="section-tag">Sources</span>
+            <span class="chevron">▶</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Sources</h3>
+          <p>
+            This profile is based mainly on Census of India 2011 data, Government
+            of Uttar Pradesh and district-level information, ODOP and MSME
+            documents, and other credible secondary sources.
+          </p>
+          <h3>Reliability & Gaps</h3>
+          <p>
+            Confidence level is medium to high for basic demographic figures, but
+            some economic and infrastructure details can change over time and should
+            ideally be cross-checked with the latest official data.
+          </p>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        Static project page – can be printed to PDF or shown directly in a browser.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Toggle sections on header click
+    document.querySelectorAll(".section-header").forEach((header) => {
+      header.addEventListener("click", () => {
+        const section = header.parentElement;
+        section.classList.toggle("open");
+      });
+    });
+
+    // Simple search/filter across all sections
+    const searchInput = document.getElementById("searchInput");
+    const sections = Array.from(document.querySelectorAll(".section"));
+
+    searchInput.addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+
+      sections.forEach((sec) => {
+        const text = sec.innerText.toLowerCase();
+        if (!q || text.includes(q)) {
+          sec.style.display = "";
+        } else {
+          sec.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
